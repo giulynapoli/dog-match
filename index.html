@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dog-Match 🐾 Razze Canine & Consigli di Addestramento</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="paw-icon">🐾</span>
+                <h1>DOG<span class="text-accent">-MATCH</span></h1>
+            </div>
+            <p class="tagline">Trova la razza perfetta & scopri i consigli dell'addestratrice Giulia</p>
+        </header>
+
+        <!-- Sezione Selezione -->
+        <section class="search-section">
+            <div class="search-card">
+                <label for="breed-select" class="search-label">Scegli o cerca una razza di cane:</label>
+                <div class="select-wrapper">
+                    <select id="breed-select" class="breed-select" disabled>
+                        <option value="">Caricamento razze in corso...</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contenitore Principale Risultati -->
+        <main class="main-content">
+            
+            <!-- Stato di caricamento iniziale -->
+            <div id="status-message" class="status-message">
+                <div class="spinner"></div>
+                <p>Connessione al database delle razze canine in corso...</p>
+            </div>
+
+            <!-- Card Cane (Nascosta all'inizio, si attiva quando l'utente sceglie una razza) -->
+            <div id="dog-card" class="dog-card" style="display: none;">
+                
+                <div class="card-columns">
+                    
+                    <!-- Colonna Sinistra: Foto Cane -->
+                    <div class="card-image-wrapper">
+                        <img id="dog-image" src="" alt="Foto Cane" class="dog-image" referrerpolicy="no-referrer">
+                    </div>
+
+                    <!-- Colonna Destra: Informazioni -->
+                    <div class="card-info">
+                        <h2 id="dog-name" class="dog-name">Nome della Razza</h2>
+                        
+                        <!-- Temperamento -->
+                        <div class="info-section">
+                            <span class="section-title">Carattere e Temperamento:</span>
+                            <div id="dog-temperament" class="tags-container">
+                                <!-- I tag verranno inseriti via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Caratteristiche Fisiche -->
+                        <div class="info-section mt-3">
+                            <span class="section-title">Scheda Tecnica:</span>
+                            <div class="specs-grid">
+                                <div class="spec-item">
+                                    <span class="spec-label">⏳ Aspettativa di vita:</span>
+                                    <span id="dog-lifespan" class="spec-val">-</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">⚖️ Peso Medio (Kg):</span>
+                                    <span id="dog-weight" class="spec-val">-</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">📏 Altezza al garrese (Cm):</span>
+                                    <span id="dog-height" class="spec-val">-</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">🎯 Gruppo razza:</span>
+                                    <span id="dog-group" class="spec-val">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Box Consigli dell'Addestratrice (Il valore aggiunto di Giulia!) -->
+                <div class="trainer-box">
+                    <div class="trainer-header">
+                        <div class="trainer-avatar">👤</div>
+                        <div class="trainer-meta">
+                            <h4>Il mio consiglio da Addestratrice</h4>
+                            <p>Educatore Cinofilo ENCI</p>
+                        </div>
+                    </div>
+                    <div class="trainer-content">
+                        <p id="trainer-tip">Seleziona una razza per leggere la scheda di addestramento personalizzata di Giulia.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 Giulia Napoli - Addestratrice ENCI & Junior Developer. Progetto per portfolio personale.</p>
+        </footer>
+
+    </div>
+
+    <!-- Script Custom -->
+    <script src="script.js"></script>
+</body>
+</html>
